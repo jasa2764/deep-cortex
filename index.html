@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep cortex · Jagadrupa Sahoo</title>
+<meta name="description" content="A visual guide to deep cortical neurons and Alzheimer's disease. Explore human anatomy, relative vulnerability and single-nucleus RNA.">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><nav><a href="#top" class="brand">Deep cortex</a><a href="#brain">3D brain</a><a href="#vulnerability">Vulnerability</a><a href="#layers">Layers &amp; circuits</a><a href="#atlas">Gene atlas</a><a href="#sources">Sources</a></nav></header>
+<main id="top">
+<section class="hero split" id="brain"><div><small>Jagadrupa Sahoo &nbsp; / &nbsp; Computational neuroscience</small>
+<h1>Deep cortical neurons in Alzheimer’s disease</h1>
+<p>Some neurons near the surface of the cortex become less abundant in Alzheimer’s disease. What happens to the neurons deeper down?</p>
+<p>My research asks whether changes in the signals these cells receive could alter the way they recruit local inhibition.</p>
+<a class="go" href="#vulnerability">Explore the question ↓</a></div>
+<div><div id="model"><canvas aria-label="Rotatable left half of a standard human brain template"></canvas><img src="brain.png" alt="Left half of the ICBM brain template" hidden><span id="dot"></span></div>
+<div class="wrap" id="areas"></div><p id="area" aria-live="polite"></p><button id="spin">Rotate</button> <button id="reset">Reset</button> <span class="hint" id="drag">Drag to turn · approximate locations</span>
+</div></section>
+<section id="vulnerability"><small>01 &nbsp; / &nbsp; Interpreting vulnerability</small><h2>Can a population look preserved while losing cells?</h2>
+<div class="split"><div><p>In the middle temporal gyrus, <a href="https://www.nature.com/articles/s41593-024-01774-5">Gabitto and colleagues</a> identified differences in vulnerability among neuronal types. A difficulty in interpreting these patterns is that the fraction of each type depends on how many other cells were sampled.</p>
+<p>Try removing cells from the two groups independently. Watch what happens to the fraction of deep neurons.</p>
+<label>Superficial cells removed <output id="uval"></output><input id="upper" type="range" min="0" max="90" value="50" step="5"></label>
+<label>Deep cells removed <output id="dval"></output><input id="deep" type="range" min="0" max="90" value="10" step="5"></label></div>
+<div><div id="counts"></div><p id="interpret" aria-live="polite"></p><aside>Teaching simulation · 100 cells in each group at baseline. These numbers are illustrative.</aside></div></div></section>
+<section id="layers"><small>02 &nbsp; / &nbsp; Cell identity</small><h2>Who do deep neurons talk to?</h2>
+<div class="split"><div><p>Two cells at a similar depth can send signals to different places. Select a population to follow its likely output.</p><div id="classes" class="wrap"></div><h3 id="cell"></h3><p id="desc"></p><aside>Projection classes follow the <a href="https://www.nature.com/articles/s41586-021-03950-0">BICCN motor cortex atlas</a>. This diagram illustrates typical destinations. Connections vary across areas and species.</aside></div>
+<div><svg id="circuit" viewBox="0 0 440 295" role="img" aria-label="Cortical layers and illustrative projection targets"></svg></div></div>
+<div class="call"><b>A circuit question</b><p>Nearby parvalbumin (PV) interneurons help limit cortical activity. A <a href="https://doi.org/10.1016/j.neuron.2025.04.010">mouse study by Papanikolaou and colleagues</a> linked weaker excitation of deep fast-spiking interneurons to changes in NPTX2. Which human excitatory populations might participate? RNA can help select cells to study. Testing the connection requires recordings.</p></div></section>
+<section id="atlas"><small>03 &nbsp; / &nbsp; Human Protein Atlas</small><h2>Where is a gene expressed?</h2>
+<p>Search human neuronal RNA or choose a receptor below. These are broad cell groups across the nervous system. They do not distinguish cortical layers or compare people with and without Alzheimer’s disease.</p>
+<div class="split"><div><form><label for="gene">Gene symbol</label><div class="wrap"><input type="search" id="gene" list="suggest" autocomplete="off" value="GRM4" required><datalist id="suggest"></datalist><button>Look up</button></div></form>
+<div id="genes"></div><p id="info" aria-live="polite"></p><a id="hpa">View original gene entry ↗</a></div><div><h3 id="gtitle"></h3><div id="bars"></div><button id="more">Show all groups</button></div></div>
+</section>
+<section id="sources"><small>04 &nbsp; / &nbsp; Sources &amp; scope</small><h2>About this explorer</h2>
+<p>Designed by Jagadrupa Sahoo as a public companion to an independent research project. The site uses published resources and an illustrative simulation. Unpublished study results and participant records are excluded.</p>
+<p><b>Gene atlas.</b> <a href="https://www.proteinatlas.org/humanproteome/single+cell/single+nuclei+brain/data#neuron_cell_types">Human Protein Atlas, single nuclei brain</a> · <a href="https://www.proteinatlas.org/about/licence">CC BY 4.0</a>. Data reformatted and ranked by normalised counts per million (nCPM). One entry is shown per symbol using the first matching Ensembl ID in the source. Zero denotes no measured signal at the reported precision.</p>
+<p><b>Anatomy.</b> <a href="https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009">ICBM 152 nonlinear 2009a template</a>, Fonov et al., via Nilearn. The left half was reconstructed from tissue probability maps. Markers identify approximate locations, including structures beneath the surface. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.</p>
+<p>AI tools assisted with coding, visualisation and editing. <a href="https://github.com/jasa2764/deep-cortex">Project repository</a> · <a href="#top">Back to top ↑</a></p></section>
+</main><script src="brain.js"></script><script src="atlas.js"></script><script src="site.js"></script></body></html>
