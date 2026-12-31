@@ -4,9 +4,19 @@
 
 [Open the interactive website](https://jasa2764.github.io/deep-cortex/) · [Receptor atlas](https://jasa2764.github.io/deep-cortex/#receptors) · [Gene lookup](https://jasa2764.github.io/deep-cortex/#atlas)
 
-[![Interactive three-dimensional brain with regional markers](images/home.png)](https://jasa2764.github.io/deep-cortex/#brain)
+## Research findings
 
-How can a group of neurons look relatively preserved while losing cells? Which signals might reach the neurons that remain? This interactive companion to my research on Alzheimer’s disease explores those questions through anatomy, a sampling experiment and two views of published human RNA data.
+*Exploratory reanalysis of public datasets by Jagadrupa Sahoo. These results have not been peer reviewed.*
+
+**What looked like preservation.** In SEA-AD temporal cortex, layer 6b neurons made up a larger share of sampled excitatory neurons at higher Alzheimer’s pathology. When I excluded superficial neurons from the comparison, that apparent increase weakened. Relative abundance alone could not tell me whether deep neurons survived.
+
+**What changed in deep neurons.** In an independent frontal cortex cohort (Mathys), I found lower expression of *NPTX2*, *PDE10A* and the orexin receptor gene *HCRTR2* in layer 6b neurons from donors with Alzheimer’s pathology. *NPTX2* and *PDE10A* were also lower in other excitatory populations.
+
+**What RNA could predict.** In a separate mouse Patch-seq analysis, adding *Grm4* expression modestly improved prediction of the current needed to trigger a spike in held-out mice. That advantage disappeared when I accounted for finer neuronal subtypes. Whether Alzheimer’s disease changes how deep neurons respond to stimulation remains open.
+
+[Study overview](https://jasa2764.github.io/deep-cortex/#findings) · [SEA-AD multiregional study](https://www.biorxiv.org/content/10.64898/2026.07.01.734821v1) · [Mathys cohort](https://cells.ucsc.edu/rosmap-ad-aging-brain/ad-aging-brain/)
+
+[![Interactive three-dimensional brain with regional markers](images/home.png)](https://jasa2764.github.io/deep-cortex/#brain)
 
 ## Compare neuronal receptors
 
@@ -28,7 +38,7 @@ The [gene lookup](https://jasa2764.github.io/deep-cortex/#atlas) provides a sepa
 | [Vulnerability](https://jasa2764.github.io/deep-cortex/#vulnerability) | Remove 50% of superficial and 10% of deep cells. Deep cells become a larger fraction even as their number falls. |
 | [Layers and circuits](https://jasa2764.github.io/deep-cortex/#layers) | Compare the destinations of six deep cortical populations and explore a question about local inhibition. |
 
-The simulation uses illustrative counts. The reference atlas does not assign clusters to cortical layers or compare AD and control donors. RNA abundance cannot establish receptor function or synaptic strength. The public repository excludes unpublished findings and individual participant records.
+The simulation uses illustrative counts. The reference atlas does not assign clusters to cortical layers or compare AD and control donors. RNA abundance cannot establish receptor function or synaptic strength. The interactive reference data are separate from the analyses summarised above. Individual records, unpublished numerical estimates and manuscript files remain private.
 
 ## Sources
 

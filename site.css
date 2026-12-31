@@ -4,3 +4,5 @@
 @media(max-width:760px){.filters,.atlasgrid{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:70px 1fr 43px 43px;font-size:13px}.tile{font-size:12px}#squares{gap:4px}.filters label{margin-top:.5em}}
 .pair{grid-template-columns:80px minmax(0,1fr) 66px 66px;font-variant-numeric:tabular-nums}.pair .one,.pair .two{white-space:nowrap}
 @media(max-width:950px){.pair{grid-template-columns:67px minmax(0,1fr) 55px 55px;font-size:12px;padding-inline:0}}
+
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin:28px 0 18px}.results article{border-top:2px solid #00756b}.results h3{color:#00655f;margin:16px 0 8px}.results p{margin-top:0}#findings{background:#f2f6f3}#findings>p{font-size:15px}@media(max-width:880px){.results{grid-template-columns:1fr;gap:10px}}
