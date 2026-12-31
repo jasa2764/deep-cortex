@@ -2,13 +2,13 @@
 <title>Deep cortex · Jagadrupa Sahoo</title>
 <meta name="description" content="A visual guide to deep cortical neurons and Alzheimer's disease. Explore human anatomy, relative vulnerability and single-nucleus RNA.">
 <link rel="stylesheet" href="site.css"></head><body>
-<header><nav><a href="#top" class="brand">Deep cortex</a><a href="#brain">3D brain</a><a href="#vulnerability">Vulnerability</a><a href="#layers">Layers &amp; circuits</a><a href="#atlas">Gene atlas</a><a href="#sources">Sources</a></nav></header>
+<header><nav><a href="#top" class="brand">Deep cortex</a><a href="#brain">3D brain</a><a href="#vulnerability">Vulnerability</a><a href="#layers">Layers &amp; circuits</a><a href="#receptors">Receptor atlas</a><a href="#atlas">Gene lookup</a><a href="#sources">Sources</a></nav></header>
 <main id="top">
 <section class="hero split" id="brain"><div><small>Jagadrupa Sahoo &nbsp; / &nbsp; Computational neuroscience</small>
 <h1>Deep cortical neurons in Alzheimer’s disease</h1>
 <p>Some neurons near the surface of the cortex become less abundant in Alzheimer’s disease. What happens to the neurons deeper down?</p>
 <p>My research asks whether changes in the signals these cells receive could alter the way they recruit local inhibition.</p>
-<a class="go" href="#vulnerability">Explore the question ↓</a></div>
+<a class="go" href="#vulnerability">Explore the question ↓</a> &nbsp; <a class="go" href="#receptors">Receptor atlas ↓</a></div>
 <div><div id="model"><canvas aria-label="Rotatable left half of a standard human brain template"></canvas><img src="brain.png" alt="Left half of the ICBM brain template" hidden><span id="dot"></span></div>
 <div class="wrap" id="areas"></div><p id="area" aria-live="polite"></p><button id="spin">Rotate</button> <button id="reset">Reset</button> <span class="hint" id="drag">Drag to turn · approximate locations</span>
 </div></section>
@@ -22,14 +22,34 @@
 <div class="split"><div><p>Two cells at a similar depth can send signals to different places. Select a population to follow its likely output.</p><div id="classes" class="wrap"></div><h3 id="cell"></h3><p id="desc"></p><aside>Projection classes follow the <a href="https://www.nature.com/articles/s41586-021-03950-0">BICCN motor cortex atlas</a>. This diagram illustrates typical destinations. Connections vary across areas and species.</aside></div>
 <div><svg id="circuit" viewBox="0 0 440 295" role="img" aria-label="Cortical layers and illustrative projection targets"></svg></div></div>
 <div class="call"><b>A circuit question</b><p>Nearby parvalbumin (PV) interneurons help limit cortical activity. A <a href="https://doi.org/10.1016/j.neuron.2025.04.010">mouse study by Papanikolaou and colleagues</a> linked weaker excitation of deep fast-spiking interneurons to changes in NPTX2. Which human excitatory populations might participate? RNA can help select cells to study. Testing the connection requires recordings.</p></div></section>
-<section id="atlas"><small>03 &nbsp; / &nbsp; Human Protein Atlas</small><h2>Where is a gene expressed?</h2>
+<section id="receptors">
+<small>03 &nbsp; / &nbsp; Human Protein Atlas · single nuclei</small><h2>Receptor atlas</h2>
+<p>Which signals might a neuron receive? Compare the RNA for 121 receptor genes and subunits across 475 neuronal clusters in 11 regions. Start with two groups in the cerebral cortex or choose a different region.</p>
+<div class="filters">
+<label>Region<select id="region"></select></label>
+<label>Receptor family<select id="family"></select></label>
+<label class="one">● Neuron group A<select id="first"></select></label>
+<label class="two">● Neuron group B<select id="second"></select></label>
+</div>
+<div class="atlasgrid">
+<div><h3 id="ranktitle"></h3><aside>Ranked by RNA in group A. Select a gene to highlight it in the map.</aside><div id="ranks"></div><button id="expand">Show more</button></div>
+<div><h3 id="maptitle"></h3><aside>Each square is a cluster. Select one to make it group A.</aside>
+<div id="squares"></div><div class="key">0 <i></i> <span id="maxval"></span></div>
+<p id="detail" aria-live="polite"></p>
+<div class="wrap"><label>Gene <select id="pick"></select></label><a id="goGene" href="#atlas">Compare broad groups ↓</a></div>
+</div></div>
+<div class="wrap"><button id="swap">Swap A and B</button><button id="save">Download region CSV</button><button id="restore">Reset atlas</button></div>
+<p class="note">Values are normalised counts per million (nCPM). The map uses a log colour scale for each gene. Cluster IDs belong to the selected region. The source does not assign these clusters to specific cortical layers. RNA alone cannot tell us whether a receptor works or changes with Alzheimer’s disease.</p>
+</section>
+<section id="atlas"><small>04 &nbsp; / &nbsp; Human Protein Atlas</small><h2>Where is a gene expressed?</h2>
 <p>Search human neuronal RNA or choose a receptor below. These are broad cell groups across the nervous system. They do not distinguish cortical layers or compare people with and without Alzheimer’s disease.</p>
 <div class="split"><div><form><label for="gene">Gene symbol</label><div class="wrap"><input type="search" id="gene" list="suggest" autocomplete="off" value="GRM4" required><datalist id="suggest"></datalist><button>Look up</button></div></form>
 <div id="genes"></div><p id="info" aria-live="polite"></p><a id="hpa">View original gene entry ↗</a></div><div><h3 id="gtitle"></h3><div id="bars"></div><button id="more">Show all groups</button></div></div>
 </section>
-<section id="sources"><small>04 &nbsp; / &nbsp; Sources &amp; scope</small><h2>About this explorer</h2>
+<section id="sources"><small>05 &nbsp; / &nbsp; Sources &amp; scope</small><h2>About this explorer</h2>
 <p>Designed by Jagadrupa Sahoo as a public companion to an independent research project. The site uses published resources and an illustrative simulation. Unpublished study results and participant records are excluded.</p>
+<p><b>Receptor atlas.</b> <a href="https://www.proteinatlas.org/humanproteome/single+cell/single+nuclei+brain/data#cluster_data">Human Protein Atlas regional clusters</a>, based on Siletti et al. (2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected receptor and subunit genes were extracted for the neuronal clusters included in the source aggregation. Group labels and expression values follow the source. The <a href="https://www.guidetopharmacology.org/">IUPHAR/BPS Guide to Pharmacology</a> provides further reading on receptor families.</p>
 <p><b>Gene atlas.</b> <a href="https://www.proteinatlas.org/humanproteome/single+cell/single+nuclei+brain/data#neuron_cell_types">Human Protein Atlas, single nuclei brain</a> · <a href="https://www.proteinatlas.org/about/licence">CC BY 4.0</a>. Data reformatted and ranked by normalised counts per million (nCPM). One entry is shown per symbol using the first matching Ensembl ID in the source. Zero denotes no measured signal at the reported precision.</p>
 <p><b>Anatomy.</b> <a href="https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009">ICBM 152 nonlinear 2009a template</a>, Fonov et al., via Nilearn. The left half was reconstructed from tissue probability maps. Markers identify approximate locations, including structures beneath the surface. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.</p>
 <p>AI tools assisted with coding, visualisation and editing. <a href="https://github.com/jasa2764/deep-cortex">Project repository</a> · <a href="#top">Back to top ↑</a></p></section>
-</main><script src="brain.js"></script><script src="atlas.js"></script><script src="site.js"></script></body></html>
+</main><script src="brain.js"></script><script src="atlas.js"></script><script src="site.js"></script><script src="receptors.js"></script><script src="explorer.js"></script></body></html>
